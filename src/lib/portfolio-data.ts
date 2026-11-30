@@ -135,7 +135,7 @@ export const profile = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Work", count: "18", href: "/work" },
+  { label: "Work", count: "19", href: "/work" },
   { label: "Service", count: "4", href: "/service" },
   { label: "Experience", count: "4", href: "/experience" },
   { label: "Contact", href: "/contact" },
@@ -180,8 +180,8 @@ export const contactLinks: SocialLink[] = [
 ];
 
 export const workFilters: WorkFilter[] = [
-  { label: "All", count: "18" },
-  { label: "Real Project", count: "12" },
+  { label: "All", count: "19" },
+  { label: "Real Project", count: "13" },
   { label: "Exploration", count: "6" },
 ];
 
@@ -240,30 +240,30 @@ export const projects: PortfolioProject[] = [
       "The website and Jamaah App are live in three languages, and their content is managed by the mosque board from its own portal. I worked directly with the mosque director from requirements to deployment and remain responsible for maintaining the system over the following year.",
   },
   {
-    slug: "al-muttaqin-board-portal",
-    title: "Al Muttaqin Board Portal",
-    subtitle: "Internal Finance & Operations Portal for the Mosque Board",
+    slug: "vidaliday",
+    title: "Vidaliday",
+    subtitle: "Apartment Rental Website for Vida View & Delft CPI, Makassar",
     type: "Real Project",
-    categories: ["Internal System", "Finance", "Role-Based Access"],
+    categories: ["Website", "Property Rental", "SEO"],
     description:
-      "A private web app for the Al Muttaqin mosque board with seven role-based accounts, covering the cash book, donations, budgets, expense approvals, congregation data, TPA attendance, room booking, inventory, and automated letters.",
-    service: "Web App Development, Internal Tool, System Design",
-    timeline: "Oct 2026 · Ongoing Maintenance",
-    role: "Software Engineer at Dompet Dhuafa Japan",
+      "The rental website for VIDALIDAY, which offers daily, weekly, and monthly stays in 92 units across the Vida View and Delft CPI apartments in Makassar, with unit search, weekly promos, detailed unit pages, and bookings sent straight to WhatsApp.",
+    service: "Web Development, UI Implementation, SEO",
+    timeline: "Oct 2026 · Ongoing Iteration",
+    role: "Web Developer",
     year: "2026",
-    location: { country: "Japan", label: "Matsudo, Japan" },
-    status: "Internal System",
-    tools: ["Next.js", "React", "TypeScript", "Supabase"],
-    previewImage: "/images/projects/almuttaqin-internal-work.webp",
-    imageAlt: "Al Muttaqin internal board portal dashboard preview",
+    url: "https://vidaliday.com",
+    status: "Live",
+    tools: ["Next.js", "React", "Supabase", "Tailwind CSS", "SEO"],
+    previewImage: "/images/projects/vidaliday-work.webp",
+    imageAlt: "Vidaliday apartment rental website preview",
     overview:
-      "The Board Portal is the second system I built for Al Muttaqin Cultural Center: a separate internal app where the mosque board runs finance and daily operations. The screens shown here come from the app's demo mode, so every figure and name is sample data.",
+      "VIDALIDAY is an apartment rental brand run by PT Perdana Mega Trans, with units in two Makassar apartment complexes: Vida View in Panakkukang and Delft CPI at Center Point of Indonesia. I built its website so guests can browse units, compare prices, and book a stay without creating an account.",
     challenge:
-      "The board manages money in yen and rupiah, and every expense needs the director's approval. Donations, budgets, congregation records, children's classes, room bookings, and official letters were handled separately, which made monthly reporting and accountability slow.",
+      "More than 90 units spread over two buildings each have their own tower, floor, view, facilities, and nightly, weekly, and monthly price. Guests had no easy way to compare them, and the admin team answered the same questions about prices, check-in rules, and locations one chat at a time.",
     solution:
-      "I designed a role-based portal with seven account types. It includes a dual-currency cash book, expense requests that only the director can approve, donation matching against incoming transfers, budgets, recurring bills, congregation data, TPA attendance, room booking, inventory, and automated letters. The same portal publishes the public site's announcements, Friday schedule, and agenda, so nothing is typed twice.",
+      "I built a unit catalog with filters for apartment, room type, and nightly budget, and a detail page for every unit with photos, a video tour, room facilities, house rules, a map with nearby places, building facilities, and similar units. Guests choose their dates and number of guests, see an estimated total, and send the booking to the admin on WhatsApp in one tap. Each apartment and room type also has its own page with structured data so it can be found on Google.",
     result:
-      "The portal is deployed for the board, with access rules enforced in the database for each role. It works in Indonesian, English, and Japanese on phones, tablets, and laptops, and I continue to maintain it alongside the public website.",
+      "The site is live at vidaliday.com with 92 units, weekly promos, and more than 100 pages in its sitemap. Unit data is stored in Supabase and managed from a private admin panel, so the team can update units and prices without touching code.",
   },
   {
     slug: "growmates",
@@ -290,6 +290,32 @@ export const projects: PortfolioProject[] = [
       "I developed a dynamic website with user registration, donation features, admin panel, content management, and SEO-ready public pages to support volunteer operations.",
     result:
       "The platform is live, searchable on Google, and supports event operations through a more structured digital experience for volunteers, donors, and admins.",
+  },
+  {
+    slug: "al-muttaqin-board-portal",
+    title: "Al Muttaqin Board Portal",
+    subtitle: "Internal Finance & Operations Portal for the Mosque Board",
+    type: "Real Project",
+    categories: ["Internal System", "Finance", "Role-Based Access"],
+    description:
+      "A private web app for the Al Muttaqin mosque board with seven role-based accounts, covering the cash book, donations, budgets, expense approvals, congregation data, TPA attendance, room booking, inventory, and automated letters.",
+    service: "Web App Development, Internal Tool, System Design",
+    timeline: "Oct 2026 · Ongoing Maintenance",
+    role: "Software Engineer at Dompet Dhuafa Japan",
+    year: "2026",
+    location: { country: "Japan", label: "Matsudo, Japan" },
+    status: "Internal System",
+    tools: ["Next.js", "React", "TypeScript", "Supabase"],
+    previewImage: "/images/projects/almuttaqin-internal-work.webp",
+    imageAlt: "Al Muttaqin internal board portal dashboard preview",
+    overview:
+      "The Board Portal is the second system I built for Al Muttaqin Cultural Center: a separate internal app where the mosque board runs finance and daily operations. The screens shown here come from the app's demo mode, so every figure and name is sample data.",
+    challenge:
+      "The board manages money in yen and rupiah, and every expense needs the director's approval. Donations, budgets, congregation records, children's classes, room bookings, and official letters were handled separately, which made monthly reporting and accountability slow.",
+    solution:
+      "I designed a role-based portal with seven account types. It includes a dual-currency cash book, expense requests that only the director can approve, donation matching against incoming transfers, budgets, recurring bills, congregation data, TPA attendance, room booking, inventory, and automated letters. The same portal publishes the public site's announcements, Friday schedule, and agenda, so nothing is typed twice.",
+    result:
+      "The portal is deployed for the board, with access rules enforced in the database for each role. It works in Indonesian, English, and Japanese on phones, tablets, and laptops, and I continue to maintain it alongside the public website.",
   },
   {
     slug: "kira-kira-michi-loyalty-card",
