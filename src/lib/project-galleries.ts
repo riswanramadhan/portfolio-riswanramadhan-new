@@ -19,6 +19,8 @@ export interface ProjectGallery {
   /** Brand tint used behind the phone previews. */
   accent: string;
   overviewThumb: string;
+  /** Caption of the overview slide; defaults to "All pages at a glance". */
+  overviewCaption?: string;
   desktop: GallerySlide[];
   mobile: GallerySlide[];
 }
@@ -29,7 +31,9 @@ type PageTuple = readonly [id: string, label: string, path: string, statusBar?: 
 interface GalleryConfig {
   slug: string;
   accent: string;
-  host: string;
+  /** Site host for the caption chip; leave out for work that is not a website. */
+  host?: string;
+  overviewCaption?: string;
   desktop: readonly PageTuple[];
   mobile: readonly PageTuple[];
 }
@@ -46,7 +50,7 @@ function buildSlides(
     label,
     src: `${GALLERY_ROOT}/${config.slug}/${id}-${device}.webp`,
     thumb: `${GALLERY_ROOT}/${config.slug}/${id}-${device}-thumb.webp`,
-    address: `${config.host}${path === "/" ? "" : path}`,
+    address: config.host ? `${config.host}${path === "/" ? "" : path}` : undefined,
     statusBar,
   }));
 }
@@ -57,6 +61,7 @@ function defineGallery(config: GalleryConfig): [string, ProjectGallery] {
     {
       accent: config.accent,
       overviewThumb: `${GALLERY_ROOT}/${config.slug}/overview-thumb.webp`,
+      overviewCaption: config.overviewCaption,
       desktop: buildSlides(config, "desktop", config.desktop),
       mobile: buildSlides(config, "mobile", config.mobile),
     },
@@ -338,6 +343,24 @@ export const projectGalleries: Record<string, ProjectGallery> = Object.fromEntri
       ["a4-analytics", "Analytics", "/admin/analytics", "#f1f7fd"],
       ["p3-users", "User Management", "/admin/users", "#f1f7fd"],
       ["01-login", "Sign In", "/login", "#376388"],
+    ],
+  }),
+  defineGallery({
+    slug: "poni",
+    accent: "#8f8aff",
+    overviewCaption: "Dynamic Island for Mac",
+    desktop: [
+      ["01-home", "Home panel", "/"],
+      ["02-states", "Idle and hover", "/"],
+      ["03-live-activities", "Live Activities", "/"],
+      ["04-hud", "System HUDs", "/"],
+      ["05-face-id", "Face ID for Mac", "/"],
+      ["06-tools", "Timer and tools", "/"],
+      ["07-shelf", "Shelf and AirDrop", "/"],
+      ["08-ask", "Ask Claude", "/"],
+      ["09-about", "Built in Swift", "/"],
+    ],
+    mobile: [
     ],
   }),
   defineGallery({

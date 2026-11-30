@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  AppWindowMac,
   ChevronLeft,
   ChevronRight,
   ChevronsRight,
@@ -157,9 +158,11 @@ export function ProjectGallery({ project }: { project: PortfolioProject }) {
 
   const caption =
     activeSlide.id === "overview"
-      ? "All pages at a glance"
+      ? (gallery?.overviewCaption ?? "All pages at a glance")
       : (activeSlide.address ?? activeSlide.label);
-  const CaptionIcon = activeSlide.id === "overview" ? LayoutGrid : Globe;
+  // Website captures show their address; anything else (a native app) shows its label.
+  const CaptionIcon =
+    activeSlide.id === "overview" ? LayoutGrid : activeSlide.address ? Globe : AppWindowMac;
 
   return (
     <motion.figure

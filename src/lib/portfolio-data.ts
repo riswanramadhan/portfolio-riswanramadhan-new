@@ -135,7 +135,7 @@ export const profile = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Work", count: "19", href: "/work" },
+  { label: "Work", count: "20", href: "/work" },
   { label: "Service", count: "4", href: "/service" },
   { label: "Experience", count: "4", href: "/experience" },
   { label: "Contact", href: "/contact" },
@@ -180,9 +180,9 @@ export const contactLinks: SocialLink[] = [
 ];
 
 export const workFilters: WorkFilter[] = [
-  { label: "All", count: "19" },
+  { label: "All", count: "20" },
   { label: "Real Project", count: "13" },
-  { label: "Exploration", count: "6" },
+  { label: "Exploration", count: "7" },
 ];
 
 export const projects: PortfolioProject[] = [
@@ -522,6 +522,31 @@ export const projects: PortfolioProject[] = [
       "I built a one-page site with a strong hero, sector statistics, the program pillars, a map of previous project locations, FAQ, and a clear call to register, using Tailwind CSS with scroll animations and an audited SEO setup.",
     result:
       "The website is live under DekatLokal and serves as the program's main reference for its goals, activities, and ways to get involved.",
+  },
+  {
+    slug: "poni",
+    title: "Poni",
+    subtitle: "Dynamic Island App for MacBook, Built Natively in Swift",
+    type: "Exploration",
+    categories: ["macOS App", "Swift", "Personal Product"],
+    description:
+      "A native macOS app that turns the MacBook notch into a Dynamic Island, with Live Activities for music, timers, and charging, a panel of everyday tools, and Face ID for Macs that never had it.",
+    service: "macOS App Development, Product Design, Spec-Driven Development",
+    timeline: "Nov 2026 · v0.5.6",
+    role: "Product Designer & Developer",
+    year: "2026",
+    status: "Personal Build",
+    tools: ["Swift", "SwiftUI", "AppKit", "Xcode", "macOS"],
+    previewImage: "/images/projects/poni-work.webp",
+    imageAlt: "Poni Dynamic Island app for macOS preview",
+    overview:
+      "Poni is a macOS app I made for my own MacBook Air. It turns the top centre of the screen into a Dynamic Island like the iPhone's: closed, it looks like part of the bezel, and on hover it opens into a panel. On a Mac without a notch, such as my M1 Air, it draws a virtual one at the physical size of the MacBook Air M4 notch.",
+    challenge:
+      "Similar notch apps are paid and closed source, and some ask for sensitive access such as the clipboard, the camera, or screen recording. I wanted one I could audit, with no telemetry, that still felt like real hardware on a Mac that has no notch. That meant working at the system level instead of in a browser: borderless windows above the menu bar, global mouse tracking, media and battery events, and the camera.",
+    solution:
+      "I wrote the product spec first (PRD, design rules, architecture, feature specs, and a phased task plan), then built the app in Swift with SwiftUI and AppKit, working with Claude Agent in Xcode phase by phase and testing each phase on my own Mac. The notch is sized in millimetres, so it keeps the same physical size on any display. Live Activities cover Now Playing from any app, timers, charging, and upcoming meetings. The panel holds a file shelf with AirDrop, clipboard history, notes, calendar, shortcuts, and an opt-in Ask tab for Claude. Face ID uses the built-in camera and Apple's Vision framework, with the face template encrypted on the device.",
+    result:
+      "Poni is at version 0.5.6 and runs on my MacBook every day, starting at login. The codebase is about 15,800 lines of Swift across 21 feature modules, with 118 automated tests. It has no analytics and no accounts, and the two features that use the network, Weather and Ask, stay off until turned on. The images here are mockups drawn from the app's design spec, since Poni is a personal build without a public download.",
   },
   {
     slug: "ai-powered-career-analysis",

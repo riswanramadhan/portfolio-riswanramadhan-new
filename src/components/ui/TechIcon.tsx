@@ -22,6 +22,7 @@ import {
   Wrench,
 } from "lucide-react";
 import {
+  SiApple,
   SiCloudflare,
   SiCss,
   SiFigma,
@@ -35,9 +36,11 @@ import {
   SiPwa,
   SiReact,
   SiSupabase,
+  SiSwift,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiXcode,
 } from "react-icons/si";
 
 import { cn } from "@/lib/utils";
@@ -78,6 +81,11 @@ const iconMap: Record<string, ElementType> = {
   JavaScript: SiJavascript,
   "Team Leadership": Users,
   "Digital Marketing": Megaphone,
+  Swift: SiSwift,
+  SwiftUI: SiSwift,
+  AppKit: SiApple,
+  Xcode: SiXcode,
+  macOS: SiApple,
 };
 
 const brandColorMap: Record<string, string> = {
@@ -114,6 +122,11 @@ const brandColorMap: Record<string, string> = {
   JavaScript: "#D4A900",
   "Team Leadership": "#6366F1",
   "Digital Marketing": "#F97316",
+  Swift: "#F05138",
+  SwiftUI: "#0A84FF",
+  AppKit: "#000000",
+  Xcode: "#147EFB",
+  macOS: "#000000",
 };
 
 function FigmaBrandIcon(props: SVGProps<SVGSVGElement>) {
