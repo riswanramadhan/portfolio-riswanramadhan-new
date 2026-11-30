@@ -9,6 +9,7 @@ import {
   Database,
   Image as ImageIcon,
   LayoutDashboard,
+  Megaphone,
   MonitorSmartphone,
   Palette,
   PenTool,
@@ -16,19 +17,26 @@ import {
   Search,
   ServerCog,
   Sparkles,
+  Users,
   Workflow,
   Wrench,
 } from "lucide-react";
 import {
   SiCloudflare,
+  SiCss,
   SiFigma,
   SiGooglegemini,
+  SiHtml5,
+  SiJavascript,
   SiLaravel,
   SiMysql,
   SiNextdotjs,
   SiPostgresql,
+  SiPwa,
   SiReact,
   SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
   SiVercel,
 } from "react-icons/si";
 
@@ -62,6 +70,14 @@ const iconMap: Record<string, ElementType> = {
   "Internal System": ServerCog,
   Deployment: Rocket,
   "Responsive Website": MonitorSmartphone,
+  TypeScript: SiTypescript,
+  "Tailwind CSS": SiTailwindcss,
+  PWA: SiPwa,
+  HTML: SiHtml5,
+  CSS: SiCss,
+  JavaScript: SiJavascript,
+  "Team Leadership": Users,
+  "Digital Marketing": Megaphone,
 };
 
 const brandColorMap: Record<string, string> = {
@@ -90,6 +106,14 @@ const brandColorMap: Record<string, string> = {
   "Internal System": "#64748B",
   Deployment: "#10B981",
   "Responsive Website": "#06B6D4",
+  TypeScript: "#3178C6",
+  "Tailwind CSS": "#06B6D4",
+  PWA: "#5A0FC8",
+  HTML: "#E34F26",
+  CSS: "#663399",
+  JavaScript: "#D4A900",
+  "Team Leadership": "#6366F1",
+  "Digital Marketing": "#F97316",
 };
 
 function FigmaBrandIcon(props: SVGProps<SVGSVGElement>) {

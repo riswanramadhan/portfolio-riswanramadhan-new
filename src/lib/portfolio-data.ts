@@ -23,6 +23,12 @@ export interface SocialLink {
   external?: boolean;
 }
 
+export interface ProjectLocation {
+  country: "Japan";
+  /** Short place label shown next to the flag, e.g. "Matsudo, Japan". */
+  label: string;
+}
+
 export interface PortfolioProject {
   slug: string;
   title: string;
@@ -35,6 +41,8 @@ export interface PortfolioProject {
   role: string;
   year: string;
   url?: string;
+  /** Set when the project was built for a client outside Indonesia. */
+  location?: ProjectLocation;
   status: string;
   tools: string[];
   previewImage: string;
@@ -127,9 +135,9 @@ export const profile = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Work", count: "12", href: "/work" },
+  { label: "Work", count: "18", href: "/work" },
   { label: "Service", count: "4", href: "/service" },
-  { label: "Experience", count: "5", href: "/experience" },
+  { label: "Experience", count: "4", href: "/experience" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -172,8 +180,8 @@ export const contactLinks: SocialLink[] = [
 ];
 
 export const workFilters: WorkFilter[] = [
-  { label: "All", count: "12" },
-  { label: "Real Project", count: "6" },
+  { label: "All", count: "18" },
+  { label: "Real Project", count: "12" },
   { label: "Exploration", count: "6" },
 ];
 
@@ -205,6 +213,59 @@ export const projects: PortfolioProject[] = [
       "The website is live, SEO-ready, indexed by Google, and continues to be improved as DekatLokal grows with UMKM partners and internal team collaboration.",
   },
   {
+    slug: "al-muttaqin-cultural-center",
+    title: "Al Muttaqin Cultural Center",
+    subtitle: "Trilingual Mosque Website & Installable Jamaah App (PWA)",
+    type: "Real Project",
+    categories: ["Website", "PWA", "Mosque Digitalization"],
+    description:
+      "The official website and installable Jamaah App for Masjid Al Muttaqin in Matsudo, Chiba, serving the congregation in Japanese, English, and Indonesian with prayer times, the Qur'an, events, lectures, programs, and dual-currency infaq.",
+    service: "Web Development, PWA, Product Design",
+    timeline: "Oct 2026 · Ongoing Maintenance",
+    role: "Software Engineer at Dompet Dhuafa Japan",
+    year: "2026",
+    url: "https://almuttaqin.dekatlokal.com/en",
+    location: { country: "Japan", label: "Matsudo, Japan" },
+    status: "Live",
+    tools: ["Next.js", "React", "TypeScript", "Supabase", "PWA"],
+    previewImage: "/images/projects/almuttaqin-work.webp",
+    imageAlt: "Al Muttaqin Cultural Center website and Jamaah App preview",
+    overview:
+      "Al Muttaqin Cultural Center is a mosque and Islamic cultural center in Matsudo, Chiba, under Dompet Dhuafa Japan. During the BAKTI NUSA Global Experience Program I took on its digitalization and built the public website together with an installable Jamaah App for the congregation.",
+    challenge:
+      "The congregation speaks Indonesian, English, and Japanese, and needed one reliable place for prayer times, Friday schedules, events, lectures, and guidance for newcomers to Japan. Donations also arrive in two currencies, which made incoming transfers hard to match to donors.",
+    solution:
+      "I built the site and app end to end with Next.js and Supabase. The Jamaah App installs as a PWA and includes prayer times with a live countdown, the Qur'an with translation, qibla, agenda, and infaq. Donations run in JPY through Japan Post Bank and in IDR through QRIS, using unique amounts and donor confirmation so each transfer can be matched.",
+    result:
+      "The website and Jamaah App are live in three languages, and their content is managed by the mosque board from its own portal. I worked directly with the mosque director from requirements to deployment and remain responsible for maintaining the system over the following year.",
+  },
+  {
+    slug: "al-muttaqin-board-portal",
+    title: "Al Muttaqin Board Portal",
+    subtitle: "Internal Finance & Operations Portal for the Mosque Board",
+    type: "Real Project",
+    categories: ["Internal System", "Finance", "Role-Based Access"],
+    description:
+      "A private web app for the Al Muttaqin mosque board with seven role-based accounts, covering the cash book, donations, budgets, expense approvals, congregation data, TPA attendance, room booking, inventory, and automated letters.",
+    service: "Web App Development, Internal Tool, System Design",
+    timeline: "Oct 2026 · Ongoing Maintenance",
+    role: "Software Engineer at Dompet Dhuafa Japan",
+    year: "2026",
+    location: { country: "Japan", label: "Matsudo, Japan" },
+    status: "Internal System",
+    tools: ["Next.js", "React", "TypeScript", "Supabase"],
+    previewImage: "/images/projects/almuttaqin-internal-work.webp",
+    imageAlt: "Al Muttaqin internal board portal dashboard preview",
+    overview:
+      "The Board Portal is the second system I built for Al Muttaqin Cultural Center: a separate internal app where the mosque board runs finance and daily operations. The screens shown here come from the app's demo mode, so every figure and name is sample data.",
+    challenge:
+      "The board manages money in yen and rupiah, and every expense needs the director's approval. Donations, budgets, congregation records, children's classes, room bookings, and official letters were handled separately, which made monthly reporting and accountability slow.",
+    solution:
+      "I designed a role-based portal with seven account types. It includes a dual-currency cash book, expense requests that only the director can approve, donation matching against incoming transfers, budgets, recurring bills, congregation data, TPA attendance, room booking, inventory, and automated letters. The same portal publishes the public site's announcements, Friday schedule, and agenda, so nothing is typed twice.",
+    result:
+      "The portal is deployed for the board, with access rules enforced in the database for each role. It works in Indonesian, English, and Japanese on phones, tablets, and laptops, and I continue to maintain it alongside the public website.",
+  },
+  {
     slug: "growmates",
     title: "Growmates",
     subtitle: "Volunteer & Donation Platform for Children-Focused Programs",
@@ -229,6 +290,32 @@ export const projects: PortfolioProject[] = [
       "I developed a dynamic website with user registration, donation features, admin panel, content management, and SEO-ready public pages to support volunteer operations.",
     result:
       "The platform is live, searchable on Google, and supports event operations through a more structured digital experience for volunteers, donors, and admins.",
+  },
+  {
+    slug: "kira-kira-michi-loyalty-card",
+    title: "Kira Kira Michi Loyalty Card",
+    subtitle: "Digital Stamp Card & Reward System for a Merchandise Brand",
+    type: "Real Project",
+    categories: ["Loyalty App", "Mobile-First", "Admin Dashboard"],
+    description:
+      "A mobile-first digital loyalty card for Kira Kira Michi. Customers scan, join, and request stamps, admins review each request, and rewards unlock as the cards fill up.",
+    service: "Web App Development, Realtime System, Admin Dashboard",
+    timeline: "Project Based",
+    role: "Fullstack Developer",
+    year: "2026",
+    url: "https://www.kirakiraloyaltycard.web.id",
+    status: "Live",
+    tools: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
+    previewImage: "/images/projects/kirakiraloyalty-work.webp",
+    imageAlt: "Kira Kira Michi digital loyalty card app preview",
+    overview:
+      "Kira Kira Michi is a custom merchandise business in Makassar. I built its loyalty program as a mobile-first web app that covers the whole flow: scan, join, request a stamp, admin review, and reward.",
+    challenge:
+      "Paper stamp cards are easy to lose and hard to verify. The business needed customers to collect stamps from their own phones while staff stay in control of every approval, with no stamp counted twice or changed without a trace.",
+    solution:
+      "Customers register with an email OTP and receive seven loyalty cards with six stamps each. They request stamps per card, and a stamp only lands after an admin approves it, with realtime updates on both sides. Admins get a request inbox, customer directory, program editor, QR join code, and audit ledger. Stamp history is immutable, approvals run in one locked database transaction, and row-level security protects every business table.",
+    result:
+      "The app is live and gives Kira Kira Michi a loyalty flow that customers can follow from their phone and staff can verify request by request. The screens shown here come from a local demo build with sample customers, not real member data.",
   },
   {
     slug: "bhekti-art",
@@ -305,7 +392,7 @@ export const projects: PortfolioProject[] = [
     solution:
       "I built a dynamic role-based web system with check-in, check-out, profile editing, CRUD features, attendance data management, and dashboard views using Next.js, React, and Supabase.",
     result:
-      "The system supports daily internal attendance operations with better structure, faster data access, and a more scalable workflow for monitoring intern activity.",
+      "The system supports daily internal attendance operations with better structure, faster data access, and a more scalable workflow for monitoring intern activity. The screens shown here come from a local demo build with sample interns, not real attendance data.",
   },
   {
     slug: "offline-pos-cashier-system",
@@ -331,6 +418,84 @@ export const projects: PortfolioProject[] = [
       "I built a web-based POS system with cashier order input, QRIS/cash payment options, realtime kitchen order status, sales summary, menu performance, filters, and local-first synchronization when the internet connection is unstable.",
     result:
       "The system helps orders move from cashier to kitchen more clearly, keeps sales data organized, and can continue working offline before syncing back to the database when the connection returns.",
+  },
+  {
+    slug: "bakpia-malino",
+    title: "Bakpia Malino",
+    subtitle: "Landing Page for a Traditional Snack Brand from Gowa",
+    type: "Real Project",
+    categories: ["Landing Page", "UMKM", "Food & Beverage"],
+    description:
+      "A landing page for Bakpia Malino, a halal-certified traditional snack by PT Dapoer Noyutri Malino, presenting its flavor variants, production process, product gallery, and ordering contact.",
+    service: "Web Development, Landing Page, SEO",
+    timeline: "Project Based",
+    role: "Web Developer at DekatLokal",
+    year: "2026",
+    url: "https://bakpiamalino.dekatlokal.com",
+    status: "Live",
+    tools: ["HTML", "CSS", "JavaScript", "SEO"],
+    previewImage: "/images/projects/bakpiamalino-work.webp",
+    imageAlt: "Bakpia Malino landing page preview",
+    overview:
+      "Bakpia Malino is a traditional snack from Malino, Gowa, produced by PT Dapoer Noyutri Malino. Through DekatLokal I built a landing page that introduces the brand, its flavors, and the way to order.",
+    challenge:
+      "The brand needed one page that explains what Bakpia Malino is, shows every variant with its price, and leads visitors straight to an order, without asking a small business to maintain a complex system.",
+    solution:
+      "I built a lightweight one-page site with a clear story order: hero, brand introduction, flavor variants, production process, photo gallery, and contact. Every section points to a WhatsApp order button, and the page ships with basic SEO, a sitemap, and a mobile layout.",
+    result:
+      "The website is live under DekatLokal and gives Bakpia Malino a professional home online where customers and resellers can see the products and reach the business directly.",
+  },
+  {
+    slug: "gingerfit-plus",
+    title: "Gingerfit+",
+    subtitle: "Product Landing Page for an Organic Gingershot Brand",
+    type: "Real Project",
+    categories: ["Landing Page", "UMKM", "Health Drink"],
+    description:
+      "A product landing page for Gingerfit+, an organic ginger-based gingershot from Gowa, covering its variants, business legality, testimonials, gallery, location, and FAQ.",
+    service: "Web Development, Landing Page, SEO",
+    timeline: "Project Based",
+    role: "Web Developer at DekatLokal",
+    year: "2026",
+    url: "https://gingerfitplus.dekatlokal.com",
+    status: "Live",
+    tools: ["Next.js", "React", "Tailwind CSS", "SEO"],
+    previewImage: "/images/projects/gingerfit-work.webp",
+    imageAlt: "Gingerfit+ product landing page preview",
+    overview:
+      "Gingerfit+ is an organic gingershot made in Gowa, with variants that combine ginger with honey, turmeric, lemon, carrot, and pineapple. Through DekatLokal I built a landing page that helps customers recognize each variant and order through the brand's official contact.",
+    challenge:
+      "A health drink needs trust before a first purchase. Visitors want to know what is in each variant, whether the business is legally registered, what other customers say, and where to buy it.",
+    solution:
+      "I built the page with Next.js and Tailwind CSS around those questions: product story, business legality, variant catalog, testimonials, gallery, store location, and FAQ, with a WhatsApp order button available throughout and SEO-ready metadata.",
+    result:
+      "The website is live under DekatLokal and gives Gingerfit+ a single link that answers the common questions before a customer starts a chat.",
+  },
+  {
+    slug: "synergy-unhas",
+    title: "Synergy Unhas",
+    subtitle: "Program Landing Page for a Renewable Energy Leadership Initiative",
+    type: "Real Project",
+    categories: ["Landing Page", "Sociopreneur", "Energy & Education"],
+    description:
+      "A landing page for SYNERGY by SRE Universitas Hasanuddin, a program that prepares young leaders for the renewable energy sector through conceptual learning and hands-on experience.",
+    service: "Web Development, Landing Page, SEO",
+    timeline: "Project Based",
+    role: "Web Developer at DekatLokal",
+    year: "2026",
+    url: "https://synergy-unhas.dekatlokal.com",
+    status: "Live",
+    tools: ["HTML", "Tailwind CSS", "JavaScript", "SEO"],
+    previewImage: "/images/projects/synergy-work.webp",
+    imageAlt: "Synergy Unhas program landing page preview",
+    overview:
+      "SYNERGY is a youth development program from SRE Universitas Hasanuddin in Makassar that prepares future leaders in renewable energy. Through DekatLokal I built its landing page as the central source of information about the program.",
+    challenge:
+      "The program needed to explain its direction, show the impact of earlier SRE Unhas projects, and invite students to join, in a form that works for both prospective participants and partners.",
+    solution:
+      "I built a one-page site with a strong hero, sector statistics, the program pillars, a map of previous project locations, FAQ, and a clear call to register, using Tailwind CSS with scroll animations and an audited SEO setup.",
+    result:
+      "The website is live under DekatLokal and serves as the program's main reference for its goals, activities, and ways to get involved.",
   },
   {
     slug: "ai-powered-career-analysis",
@@ -591,97 +756,78 @@ export const experiences: Experience[] = [
   {
     id: "dekatlokal",
     company: "DekatLokal",
-    role: "Founder",
+    role: "Founder & Lead Developer",
     period: "Jan 2026 - Now",
     location: "Makassar, Indonesia",
     type: "Founder / Product Builder",
     summary:
-      "Founded DekatLokal as a digital platform that helps UMKM understand their digital readiness through Digital Checkup, recommendations, website development, and continuous assistance.",
+      "Founded DekatLokal, a web-based platform that helps Indonesian MSMEs build a credible online presence through professionally structured websites, while giving young developers hands-on experience on real MSME projects.",
     highlights: [
-      "Built DekatLokal as a platform for UMKM digital readiness, website creation, and digital assistance.",
-      "Led product direction, UI/UX, website development, SEO structure, and platform positioning.",
-      "Developed the foundation for DekatLokal Studio, a commercial B2B website service for company profiles, business websites, and digital product development.",
-      "Managed collaboration, execution, and continuous iteration with a small team.",
+      "Designed and built the platform, recruited volunteers, and delivered free websites to 20+ small businesses, all hosted on Vercel.",
+      "Expanded into Digital Checkup, a guided assessment of each business's digital readiness, plus an impact-measurement dashboard.",
+      "Collaborates with Rumah BUMN Makassar to guide MSMEs from digital readiness to website development and digital branding.",
+      "Involves Gen Z developers in real client work, and now also takes paid projects for business and company websites.",
     ],
-    tools: ["Next.js", "React", "Cloudflare", "Neon", "SEO", "Product Strategy"],
-    image: "/images/projects/dekatlokal.png",
-    imageAlt: "Temporary DekatLokal platform preview",
+    tools: ["Next.js", "React", "Vercel", "Cloudflare", "SEO", "Team Leadership"],
+    image: "/images/experience/dekatlokal.webp",
+    imageAlt: "DekatLokal platform on desktop and mobile",
+  },
+  {
+    id: "dompet-dhuafa-japan",
+    company: "Dompet Dhuafa Japan",
+    role: "Software Engineer",
+    period: "Oct 2026 - Now",
+    location: "Matsudo, Chiba, Japan",
+    type: "Internship · BAKTI NUSA Global Experience Program",
+    summary:
+      "Took on the digitalization of Masjid Al Muttaqin (Al Muttaqin Cultural Center) in Matsudo, Chiba, building two connected systems end to end with Next.js and Supabase, and maintaining them for the following year.",
+    highlights: [
+      "Built the website and installable Jamaah App (PWA) in Indonesian, English, and Japanese, with prayer times and a live countdown, the Qur'an with translation, events, lectures, programs, and a newcomer guide.",
+      "Built a separate internal board portal with 7 role-based accounts for the cash book, donations, budgets, expense approvals, congregation data, TPA attendance, room booking, inventory, and automated letters.",
+      "Implemented dual-currency donations: JPY via Japan Post Bank and IDR via QRIS, with unique amounts and donor confirmation so incoming transfers can be matched.",
+      "Worked directly with the mosque director on requirements and key decisions, from design to deployment.",
+    ],
+    tools: ["Next.js", "React", "TypeScript", "Supabase", "PWA"],
+    image: "/images/experience/dompet-dhuafa-japan.webp",
+    imageAlt: "Al Muttaqin Cultural Center website and Jamaah App",
   },
   {
     id: "rumah-bumn-makassar",
     company: "Rumah BUMN Makassar",
-    role: "Web Developer Intern",
+    role: "Website Developer, Digital Marketing & Graphic Designer Intern",
     period: "Nov 2025 - Feb 2026",
     location: "Makassar, Indonesia",
     type: "Internship",
     summary:
-      "Developed websites for UMKM assisted by Rumah BUMN Makassar, focusing on professional digital presence, SEO readiness, deployment, and technical support.",
+      "Held three roles in one internship: building MSME websites, leading digital marketing consultations, and designing content for the Rumah BUMN Makassar MSME product account.",
     highlights: [
-      "Built and deployed websites for UMKM using Next.js and modern hosting workflow.",
-      "Helped UMKM improve their online presence through structured website content, CTA, Google-friendly pages, and responsive design.",
-      "Handled deployment, subdomain configuration, hosting setup, and technical maintenance.",
-      "Contributed to internal digital tools including an attendance system for internship operations.",
+      "Met the KPI of six MSME websites in three months, including PT Usama, Aroma Bakery, Kira Kira Michi, Kareppe Crunch, and Bio Atama, built with Next.js and deployed on Vercel.",
+      "Served as PIC for MSME digital marketing consultations, with a curriculum shaped around each business's product, promotion, and branding needs.",
+      "Produced 15+ Reels thumbnails, 10+ educational posts, 12+ promotional contents, four Story templates, and two Highlight covers for @produk.umkm.rb.makassar.",
+      "Onboarded the MSMEs into DekatLokal for ongoing mentorship and website optimization, and built an internal attendance system for internship operations.",
     ],
-    tools: ["Next.js", "React", "Supabase", "Vercel", "SEO", "Cloudflare"],
-    image: "/images/projects/rbm-attendance.png",
-    imageAlt: "Temporary Rumah BUMN attendance system preview",
-  },
-  {
-    id: "chayon-online-course",
-    company: "Chayon Online Course",
-    role: "UI/UX Designer, Fullstack Developer & Project Manager Intern",
-    period: "Feb 2025 - Jun 2025",
-    location: "Remote / Indonesia",
-    type: "Internship",
-    summary:
-      "Contributed to the design, development, and project execution of Chayon Online Course digital products, including course website UI/UX and an article website platform.",
-    highlights: [
-      "Designed UI/UX for Chayon Online Course website using Figma.",
-      "Developed a website article system using frontend and backend technologies.",
-      "Handled fullstack development responsibilities from UI implementation to backend/admin functionality.",
-      "Coordinated project progress, task flow, and execution as a project manager during development.",
-    ],
-    tools: ["Figma", "Next.js", "Laravel", "Supabase", "Project Management"],
-    image: "/images/projects/chayon.png",
-    imageAlt: "Temporary Chayon course platform preview",
-  },
-  {
-    id: "pt-pusat-andalan-sukses-terpadu",
-    company: "PT Pusat Andalan Sukses Terpadu",
-    role: "Graphic Designer Intern",
-    period: "Feb 2025 - Jun 2025",
-    location: "Indonesia",
-    type: "Internship",
-    summary:
-      "Created visual identity and social media design assets to support company branding and digital communication.",
-    highlights: [
-      "Designed visual identity assets for the company’s digital presence.",
-      "Created Instagram feed, story, and highlight designs.",
-      "Developed consistent visual layouts for brand communication.",
-      "Supported content design needs for social media and digital campaigns.",
-    ],
-    tools: ["Figma", "Canva", "Graphic Design", "Brand Identity", "Social Media Design"],
-    image: "/images/projects/chayon.png",
-    imageAlt: "Temporary graphic design preview",
+    tools: ["Next.js", "React", "Vercel", "SEO", "Digital Marketing", "Graphic Design"],
+    image: "/images/experience/rumah-bumn-makassar.webp",
+    imageAlt: "MSME websites built during the Rumah BUMN Makassar internship",
   },
   {
     id: "hesalab",
     company: "HesaLab",
-    role: "UI/UX Designer Intern",
-    period: "Feb 2025 - Mar 2025",
-    location: "Indonesia",
-    type: "Internship",
+    role: "UI Designer Intern",
+    period: "Feb 2025 - Apr 2025",
+    location: "Makassar, Indonesia",
+    type: "Internship · Hybrid",
     summary:
-      "Learned and practiced web design and UI/UX design using Figma through multiple redesign mini-projects.",
+      "Redesigned international websites such as Adidas, Wise, and Danantara Indonesia to practice modern, responsive, component-based UI design in Figma.",
     highlights: [
-      "Explored web design principles, visual hierarchy, layouting, and UI consistency.",
-      "Created redesign concepts for Adidas, Wise, and Danantara Indonesia websites.",
-      "Practiced Figma workflow from layout exploration to high-fidelity interface design.",
-      "Strengthened foundational skills in UI structure, spacing, typography, and visual direction.",
+      "Redesigned well-known websites in Figma while keeping each brand's identity.",
+      "Used components, variants, and Auto Layout to keep designs consistent and flexible.",
+      "Created fully responsive layouts for desktop, tablet, and mobile.",
+      "Organized layers, grids, and design systems for a clean developer handoff.",
     ],
     tools: ["Figma", "UI Design", "UX Design", "Web Redesign", "Prototype"],
-    image: "/images/projects/dekatlokal.png",
-    imageAlt: "Temporary web redesign preview",
+    image: "/images/experience/hesalab.webp",
+    imageAlt: "Web redesign studies for Adidas, Wise, and Danantara Indonesia",
   },
 ];
 
@@ -701,7 +847,7 @@ export const sectionContent = {
   experience: {
     backgroundLabel: "EXPERIENCE",
     heading: "/EXPERIENCE",
-    metric: "5 roles across product, web development, and design",
+    metric: "4 roles across engineering, product, and design",
   },
   contact: {
     heading: "HAVE A PROJECT IN MIND?",

@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { profile, type PortfolioProject } from "@/lib/portfolio-data";
 import { revealLeft, revealRight, stagger } from "@/lib/animations";
 import { ProjectMeta } from "@/components/project/ProjectMeta";
+import { CountryFlag } from "@/components/ui/CountryFlag";
 import { TechIcon } from "@/components/ui/TechIcon";
 
 export function ProjectDetailHero({ project }: { project: PortfolioProject }) {
@@ -20,6 +21,12 @@ export function ProjectDetailHero({ project }: { project: PortfolioProject }) {
     >
       <motion.div variants={revealLeft}>
         <div className="mb-7 flex flex-wrap gap-2.5">
+          {project.location ? (
+            <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-black/6 bg-white py-1 pl-2 pr-4 text-[12px] font-medium text-[#343434] shadow-[0_8px_22px_rgba(0,0,0,.06)]">
+              <CountryFlag country={project.location.country} className="size-5" />
+              {project.location.label}
+            </span>
+          ) : null}
           {project.categories.map((category) => (
             <span
               key={category}

@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import type { PortfolioProject } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 import { TransitionLink } from "@/components/navigation/TransitionLink";
+import { CountryFlag } from "@/components/ui/CountryFlag";
 import { TechIcon } from "@/components/ui/TechIcon";
 
 interface ProjectCardProps {
@@ -69,16 +70,24 @@ export function ProjectCard({
         className="block h-full overflow-hidden rounded-[28px] border border-black/7 bg-white/82 p-3 shadow-[0_18px_50px_rgba(0,0,0,.075)] backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-700 ease-[var(--ease-apple)] hover:border-black/10 hover:bg-white hover:shadow-[0_28px_70px_rgba(0,0,0,.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4 sm:p-4"
       >
         <div className="relative aspect-[16/10] overflow-hidden rounded-[19px] bg-[#eeeeec] shadow-[inset_0_0_0_1px_rgba(17,17,17,.06)]">
-          <span
-            className={cn(
-              "absolute left-4 top-4 z-10 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] shadow-[0_8px_22px_rgba(0,0,0,.12)] backdrop-blur-xl sm:left-5 sm:top-5",
-              project.type === "Real Project"
-                ? "border-white/10 bg-[#1c1c1e] text-white"
-                : "border-white/70 bg-white/82 text-[#1c1c1e]",
-            )}
-          >
-            {project.type}
-          </span>
+          <div className="absolute left-4 top-4 z-10 flex items-center gap-2 sm:left-5 sm:top-5">
+            <span
+              className={cn(
+                "rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] shadow-[0_8px_22px_rgba(0,0,0,.12)] backdrop-blur-xl",
+                project.type === "Real Project"
+                  ? "border-white/10 bg-[#1c1c1e] text-white"
+                  : "border-white/70 bg-white/82 text-[#1c1c1e]",
+              )}
+            >
+              {project.type}
+            </span>
+            {project.location ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/88 py-1 pl-1 pr-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1c1c1e] shadow-[0_8px_22px_rgba(0,0,0,.12)] backdrop-blur-xl">
+                <CountryFlag country={project.location.country} className="size-[18px]" />
+                {project.location.country}
+              </span>
+            ) : null}
+          </div>
           <Image
             src={project.previewImage}
             alt={project.imageAlt}
