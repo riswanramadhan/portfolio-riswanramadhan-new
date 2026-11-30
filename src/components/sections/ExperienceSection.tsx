@@ -16,6 +16,7 @@ import {
   useFloatingPreviewMotion,
 } from "@/lib/use-floating-preview";
 import { cn } from "@/lib/utils";
+import { TransitionLink } from "@/components/navigation/TransitionLink";
 import { FloatingCursorPreview } from "@/components/ui/FloatingCursorPreview";
 import { SectionFrame } from "@/components/ui/SectionFrame";
 import { TechIcon } from "@/components/ui/TechIcon";
@@ -24,14 +25,21 @@ interface ExperienceSectionProps {
   compact?: boolean;
 }
 
+/** The home page shows the most recent roles; the Experience page lists them all. */
+const COMPACT_LIMIT = 5;
+
 export function ExperienceSection({ compact = false }: ExperienceSectionProps) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const reduceMotion = Boolean(useReducedMotion());
   const desktopPreviewEnabled = useDesktopFloatingPreview();
   const previewMotion = useFloatingPreviewMotion(reduceMotion);
+  const visibleExperiences = compact
+    ? experiences.slice(0, COMPACT_LIMIT)
+    : experiences;
+  const hiddenCount = experiences.length - visibleExperiences.length;
   const previewExperience =
-    previewIndex === null ? null : experiences[previewIndex];
+    previewIndex === null ? null : visibleExperiences[previewIndex];
 
   return (
     <motion.section
@@ -79,7 +87,7 @@ export function ExperienceSection({ compact = false }: ExperienceSectionProps) {
           </motion.div>
 
           <motion.div variants={stagger} className="relative z-10">
-            {experiences.map((experience, index) => {
+            {visibleExperiences.map((experience, index) => {
               const isExpanded = expandedIndex === index;
               const isActive = isExpanded || previewIndex === index;
 
@@ -205,6 +213,29 @@ export function ExperienceSection({ compact = false }: ExperienceSectionProps) {
               );
             })}
           </motion.div>
+
+          {hiddenCount > 0 ? (
+            <motion.div
+              variants={revealLeft}
+              className="relative z-10 mt-8 flex flex-col items-center gap-3 border-t border-white/12 pt-8 sm:flex-row sm:justify-between"
+            >
+              <p className="text-[12px] text-white/45">
+                Showing the {visibleExperiences.length} most recent of {experiences.length} roles
+              </p>
+              <TransitionLink
+                href="/experience"
+                transitionLabel="Experience"
+                className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white px-5 text-[13px] font-medium text-[#171717] shadow-[0_12px_30px_rgba(0,0,0,.28)] transition-[transform,background-color] duration-500 ease-[var(--ease-apple)] hover:-translate-y-0.5 hover:bg-[#f2f2f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1c1e]"
+              >
+                View all experience
+                <ArrowUpRight
+                  className="icon-motion-diagonal size-4 transition-transform duration-500 ease-[var(--ease-apple)]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </TransitionLink>
+            </motion.div>
+          ) : null}
         </div>
       </SectionFrame>
 
@@ -221,6 +252,7 @@ export function ExperienceSection({ compact = false }: ExperienceSectionProps) {
         rotate={previewMotion.rotate}
         reduceMotion={reduceMotion}
         dark
+        unoptimized
       />
     </motion.section>
   );

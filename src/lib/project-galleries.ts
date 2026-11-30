@@ -1,0 +1,361 @@
+// Page-by-page screenshots for the project detail gallery.
+// Files live in /public/images/projects/gallery/<slug>/<page>-<device>.webp (+ "-thumb").
+// They are pre-sized WebP, so the gallery renders them without Vercel Image Optimization.
+
+export type GalleryDevice = "desktop" | "mobile";
+
+export interface GallerySlide {
+  id: string;
+  label: string;
+  src: string;
+  thumb: string;
+  /** Address shown in the caption chip, e.g. "dekatlokal.com/layanan". */
+  address?: string;
+  /** Page colour behind the phone status bar (mobile captures only). */
+  statusBar?: string;
+}
+
+export interface ProjectGallery {
+  /** Brand tint used behind the phone previews. */
+  accent: string;
+  overviewThumb: string;
+  desktop: GallerySlide[];
+  mobile: GallerySlide[];
+}
+
+/** [file id, label, path shown after the host, status bar colour] */
+type PageTuple = readonly [id: string, label: string, path: string, statusBar?: string];
+
+interface GalleryConfig {
+  slug: string;
+  accent: string;
+  host: string;
+  desktop: readonly PageTuple[];
+  mobile: readonly PageTuple[];
+}
+
+const GALLERY_ROOT = "/images/projects/gallery";
+
+function buildSlides(
+  config: GalleryConfig,
+  device: GalleryDevice,
+  pages: readonly PageTuple[],
+): GallerySlide[] {
+  return pages.map(([id, label, path, statusBar]) => ({
+    id,
+    label,
+    src: `${GALLERY_ROOT}/${config.slug}/${id}-${device}.webp`,
+    thumb: `${GALLERY_ROOT}/${config.slug}/${id}-${device}-thumb.webp`,
+    address: `${config.host}${path === "/" ? "" : path}`,
+    statusBar,
+  }));
+}
+
+function defineGallery(config: GalleryConfig): [string, ProjectGallery] {
+  return [
+    config.slug,
+    {
+      accent: config.accent,
+      overviewThumb: `${GALLERY_ROOT}/${config.slug}/overview-thumb.webp`,
+      desktop: buildSlides(config, "desktop", config.desktop),
+      mobile: buildSlides(config, "mobile", config.mobile),
+    },
+  ];
+}
+
+export const projectGalleries: Record<string, ProjectGallery> = Object.fromEntries([
+  defineGallery({
+    slug: "dekatlokal",
+    accent: "#1b5cf5",
+    host: "dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-digital-checkup", "Digital Checkup", "/digital-checkup"],
+      ["03-layanan", "Services", "/layanan"],
+      ["04-website-umkm", "UMKM Websites", "/website-umkm"],
+      ["05-umkm-detail", "Showcase Detail", "/website-umkm/aroma-bakery"],
+      ["06-artikel", "Articles", "/artikel"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#0056f1"],
+      ["02-digital-checkup", "Digital Checkup", "/digital-checkup", "#0056f1"],
+      ["03-layanan", "Services", "/layanan", "#0056f1"],
+      ["04-website-umkm", "UMKM Websites", "/website-umkm", "#0056f1"],
+      ["05-umkm-detail", "Showcase Detail", "/website-umkm/aroma-bakery", "#0056f1"],
+      ["06-artikel", "Articles", "/artikel", "#0056f1"],
+    ],
+  }),
+  defineGallery({
+    slug: "al-muttaqin-cultural-center",
+    accent: "#7a1b24",
+    host: "almuttaqin.dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/en"],
+      ["02-prayer-times", "Prayer Times", "/en/prayer-times"],
+      ["03-events", "Events", "/en/events"],
+      ["04-programs", "Programs", "/en/programs"],
+      ["05-donate", "Infaq", "/en/donate"],
+      ["06-newcomers", "Newcomer Guide", "/en/newcomers"],
+      ["08-about", "About", "/en/about"],
+    ],
+    mobile: [
+      ["01-app-home", "App Home", "/en/app", "#fff3e6"],
+      ["02-app-prayer", "Prayer Times", "/en/app/prayer", "#fff3e6"],
+      ["03-app-quran", "Al-Qur'an", "/en/app/quran", "#fff3e6"],
+      ["04-app-surah", "Surah Reader", "/en/app/quran/1", "#fff3e6"],
+      ["05-app-qibla", "Qibla", "/en/app/qibla", "#fff3e6"],
+      ["06-app-donate", "Infaq", "/en/app/donate", "#fff3e6"],
+      ["07-app-menu", "All Features", "/en/app/menu", "#fff3e6"],
+      ["08-site-home", "Website", "/en", "#fff4e7"],
+    ],
+  }),
+  defineGallery({
+    slug: "al-muttaqin-board-portal",
+    accent: "#8a2a2f",
+    host: "internal-almuttaqin.dekatlokal.com",
+    desktop: [
+      ["01-dashboard", "Dashboard", "/"],
+      ["02-pengajuan", "Expense Approvals", "/pengajuan"],
+      ["03-kas", "Cash Book", "/kas"],
+      ["04-donasi", "Donations", "/donasi"],
+      ["06-laporan", "Monthly Report", "/laporan"],
+      ["08-tpa", "Class Attendance", "/tpa"],
+      ["09-ruangan", "Room Bookings", "/ruangan"],
+      ["12-web", "Public Site CMS", "/web"],
+    ],
+    mobile: [
+      ["01-dashboard", "Dashboard", "/", "#290708"],
+      ["02-pengajuan", "Expense Approvals", "/pengajuan", "#290708"],
+      ["03-kas", "Cash Book", "/kas", "#290708"],
+      ["04-donasi", "Donations", "/donasi", "#290708"],
+      ["06-laporan", "Monthly Report", "/laporan", "#290708"],
+      ["08-tpa", "Class Attendance", "/tpa", "#290708"],
+      ["09-ruangan", "Room Bookings", "/ruangan", "#290708"],
+      ["12-web", "Public Site CMS", "/web", "#290708"],
+    ],
+  }),
+  defineGallery({
+    slug: "growmates",
+    accent: "#5b21b6",
+    host: "growmates.dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-about", "About", "/about"],
+      ["03-volunteer", "Volunteer", "/volunteer"],
+      ["04-event-detail", "Event Detail", "/volunteer/hope-and-help-chapter-2-0"],
+      ["05-donasi", "Donation", "/donasi"],
+      ["06-artikel", "Articles", "/artikel"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#ffffff"],
+      ["02-about", "About", "/about", "#ffffff"],
+      ["03-volunteer", "Volunteer", "/volunteer", "#ffffff"],
+      ["04-event-detail", "Event Detail", "/volunteer/hope-and-help-chapter-2-0", "#ffffff"],
+      ["05-donasi", "Donation", "/donasi", "#ffffff"],
+      ["06-artikel", "Articles", "/artikel", "#ffffff"],
+    ],
+  }),
+  defineGallery({
+    slug: "bhekti-art",
+    accent: "#ec4899",
+    host: "bhekti.art",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-katalog", "Catalog", "/katalog"],
+      ["03-kelas-melukis", "Painting Class", "/kelas-melukis"],
+      ["04-gallery", "Class Gallery", "/gallery-kelas-melukis"],
+      ["05-testimoni", "Testimonials", "/testimoni"],
+      ["06-about", "About", "/about"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#ffffff"],
+      ["02-katalog", "Catalog", "/katalog", "#ffffff"],
+      ["03-kelas-melukis", "Painting Class", "/kelas-melukis", "#ffffff"],
+      ["04-gallery", "Class Gallery", "/gallery-kelas-melukis", "#ffffff"],
+      ["05-testimoni", "Testimonials", "/testimoni", "#ffffff"],
+      ["06-about", "About", "/about", "#ffffff"],
+    ],
+  }),
+  defineGallery({
+    slug: "raya-law-firm",
+    accent: "#274c6b",
+    host: "rayalawfirm.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-layanan", "Services", "/layanan"],
+      ["03-layanan-detail", "Practice Area", "/layanan/hukum-bisnis"],
+      ["04-tim", "Team", "/tim"],
+      ["05-artikel", "Articles", "/artikel"],
+      ["06-konsultasi", "Consultation", "/konsultasi"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#1b2e40"],
+      ["02-layanan", "Services", "/layanan", "#1b2e40"],
+      ["03-layanan-detail", "Practice Area", "/layanan/hukum-bisnis", "#1b2e40"],
+      ["04-tim", "Team", "/tim", "#1b2e40"],
+      ["05-artikel", "Articles", "/artikel", "#1b2e40"],
+      ["06-konsultasi", "Consultation", "/konsultasi", "#1b2e40"],
+    ],
+  }),
+  defineGallery({
+    slug: "kira-kira-michi-loyalty-card",
+    accent: "#e11d2e",
+    host: "kirakiraloyaltycard.web.id",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["a1-dashboard", "Admin Dashboard", "/admin"],
+      ["a2-requests", "Stamp Requests", "/admin/requests"],
+      ["a3-customers", "Customers", "/admin/customers"],
+      ["a4-customer-detail", "Customer Detail", "/admin/customers/detail"],
+      ["a5-program", "Program Settings", "/admin/program"],
+      ["a6-qr", "QR Join", "/admin/qr"],
+      ["a7-audit", "Audit Ledger", "/admin/audit"],
+      ["02-join", "Join Flow", "/join"],
+    ],
+    mobile: [
+      ["c1-home", "Stamp Cards", "/loyalty", "#fafbf8"],
+      ["c1-card", "Card Detail", "/loyalty", "#f2f2f0"],
+      ["c2-rewards", "Rewards", "/loyalty/rewards", "#fafbf8"],
+      ["c3-history", "History", "/loyalty/history", "#fafbf8"],
+      ["c4-profile", "Profile", "/loyalty/profile", "#fafbf8"],
+      ["a1-dashboard", "Admin Dashboard", "/admin", "#ffffff"],
+      ["a2-requests", "Stamp Requests", "/admin/requests", "#ffffff"],
+      ["01-home", "Landing", "/", "#fafbf8"],
+      ["02-join", "Join Flow", "/join", "#fafbf8"],
+    ],
+  }),
+  defineGallery({
+    slug: "bakpia-malino",
+    accent: "#e2541c",
+    host: "bakpiamalino.dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-tentang", "About", "/#tentang"],
+      ["03-produk", "Products", "/#produk"],
+      ["04-proses", "Process", "/#proses"],
+      ["05-galeri", "Gallery", "/#galeri"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#fff8f1"],
+      ["02-tentang", "About", "/#tentang", "#fdfdfd"],
+      ["03-produk", "Products", "/#produk", "#fff0ec"],
+      ["04-proses", "Process", "/#proses", "#fbf1eb"],
+      ["05-galeri", "Gallery", "/#galeri", "#fcf8f7"],
+    ],
+  }),
+  defineGallery({
+    slug: "gingerfit-plus",
+    accent: "#12a150",
+    host: "gingerfitplus.dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-tentang", "About", "/#tentang"],
+      ["04-produk", "Products", "/#produk"],
+      ["05-testimoni", "Testimonials", "/#testimoni"],
+      ["06-galeri", "Gallery", "/#galeri"],
+      ["07-faq", "FAQ", "/#faq"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#e9fbfe"],
+      ["02-tentang", "About", "/#tentang", "#fffaf0"],
+      ["04-produk", "Products", "/#produk", "#fffaf0"],
+      ["05-testimoni", "Testimonials", "/#testimoni", "#fffaf0"],
+      ["06-galeri", "Gallery", "/#galeri", "#fffaf0"],
+      ["07-faq", "FAQ", "/#faq", "#fffaf0"],
+    ],
+  }),
+  defineGallery({
+    slug: "synergy-unhas",
+    accent: "#0c5c69",
+    host: "synergy-unhas.dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-impact", "Impact", "/"],
+      ["03-tentang", "Program", "/#tentang-kami"],
+      ["04-sebaran", "Project Map", "/#sebaran-wilayah"],
+      ["05-faq", "FAQ", "/#faq"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#ffffff"],
+      ["02-impact", "Impact", "/", "#06495b"],
+      ["03-tentang", "Program", "/#tentang-kami", "#ffffff"],
+      ["04-sebaran", "Project Map", "/#sebaran-wilayah", "#ffffff"],
+      ["05-faq", "FAQ", "/#faq", "#f1f8f8"],
+    ],
+  }),
+  defineGallery({
+    slug: "rumah-bumn-attendance-system",
+    accent: "#2563eb",
+    host: "absensi-rbmakassar.dekatlokal.com",
+    desktop: [
+      ["i1-dashboard", "Dashboard", "/dashboard"],
+      ["i2-absensi", "Check-out Flow", "/absensi"],
+      ["i3-riwayat", "Attendance History", "/riwayat"],
+      ["i4-izin", "Leave Requests", "/izin"],
+      ["p1-dashboard", "Live Monitoring", "/dashboard"],
+      ["a1-verifikasi", "Verification", "/admin/verifikasi"],
+      ["a2-rekap", "Recap & Export", "/admin/rekap"],
+      ["a4-analytics", "Analytics", "/admin/analytics"],
+      ["p2-approval", "Leave Approval", "/admin/approval"],
+      ["p3-users", "User Management", "/admin/users"],
+      ["01-login", "Sign In", "/login"],
+    ],
+    mobile: [
+      ["i1-dashboard", "Dashboard", "/dashboard", "#f1f7fd"],
+      ["i2-absensi", "Check-out Flow", "/absensi", "#f1f7fd"],
+      ["i3-riwayat", "Attendance History", "/riwayat", "#f1f7fd"],
+      ["i4-izin", "Leave Requests", "/izin", "#f1f7fd"],
+      ["i6-profile", "Profile", "/profile", "#f1f7fd"],
+      ["a4-analytics", "Analytics", "/admin/analytics", "#f1f7fd"],
+      ["p3-users", "User Management", "/admin/users", "#f1f7fd"],
+      ["01-login", "Sign In", "/login", "#376388"],
+    ],
+  }),
+  defineGallery({
+    slug: "ai-powered-career-analysis",
+    accent: "#7c5cff",
+    host: "ai-career-gap-frontend.vercel.app",
+    desktop: [
+      ["01-home", "Analyzer", "/"],
+      ["02-how-it-works", "How It Works", "/"],
+    ],
+    mobile: [
+      ["01-home", "Analyzer", "/", "#eceefb"],
+      ["02-how-it-works", "How It Works", "/", "#e9ebfa"],
+    ],
+  }),
+  defineGallery({
+    slug: "si-abah-khutbahkit",
+    accent: "#1f7a3a",
+    host: "si-abah.dekatlokal.com",
+    desktop: [
+      ["01-home", "Home", "/"],
+      ["02-form", "Khutbah Form", "/#khutbah-form"],
+      ["03-options", "Tone & Language", "/#khutbah-form"],
+    ],
+    mobile: [
+      ["01-home", "Home", "/", "#ffffff"],
+      ["02-form", "Khutbah Form", "/#khutbah-form", "#fdfdfd"],
+      ["03-options", "Tone & Language", "/#khutbah-form", "#fefefe"],
+    ],
+  }),
+  defineGallery({
+    slug: "bbi-cash-tracker",
+    accent: "#2f80ed",
+    host: "tracker.dekatlokal.com",
+    desktop: [
+      ["01-dashboard", "Dashboard", "/#dashboard"],
+      ["02-input", "Monthly Input", "/#input"],
+      ["03-riwayat", "History", "/#history"],
+      ["04-impian", "Goal Simulator", "/#dream"],
+      ["05-tools", "Tools", "/#tools"],
+    ],
+    mobile: [
+      ["01-dashboard", "Dashboard", "/#dashboard", "#cce6fd"],
+      ["02-input", "Monthly Input", "/#input", "#cce6fd"],
+      ["03-riwayat", "History", "/#history", "#cce6fd"],
+      ["04-impian", "Goal Simulator", "/#dream", "#cce6fd"],
+      ["05-tools", "Tools", "/#tools", "#cce6fd"],
+    ],
+  }),
+]);

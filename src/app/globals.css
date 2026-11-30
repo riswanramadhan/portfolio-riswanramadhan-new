@@ -301,6 +301,16 @@ button {
   animation: mobile-swipe-cue 1.35s var(--ease-apple) infinite;
 }
 
+.gallery-strip {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+
 @media (max-width: 639px) {
   .hero-social-cycle > :nth-child(1) { --social-cycle-index: 0; }
   .hero-social-cycle > :nth-child(2) { --social-cycle-index: 1; }

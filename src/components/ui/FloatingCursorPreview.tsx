@@ -18,6 +18,8 @@ interface FloatingCursorPreviewProps {
   rotate: MotionValue<number>;
   reduceMotion?: boolean;
   dark?: boolean;
+  /** Skip Vercel Image Optimization for images that are already sized for the preview. */
+  unoptimized?: boolean;
 }
 
 const subscribeToClient = () => () => undefined;
@@ -31,6 +33,7 @@ export function FloatingCursorPreview({
   rotate,
   reduceMotion = false,
   dark = false,
+  unoptimized = false,
 }: FloatingCursorPreviewProps) {
   const mounted = useSyncExternalStore(
     subscribeToClient,
@@ -64,6 +67,7 @@ export function FloatingCursorPreview({
             alt={alt}
             fill
             sizes="300px"
+            unoptimized={unoptimized}
             className="object-cover"
           />
           <span
