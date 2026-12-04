@@ -33,6 +33,7 @@ import {
   SiMysql,
   SiNextdotjs,
   SiPostgresql,
+  SiPrisma,
   SiPwa,
   SiReact,
   SiSupabase,
@@ -86,6 +87,9 @@ const iconMap: Record<string, ElementType> = {
   AppKit: SiApple,
   Xcode: SiXcode,
   macOS: SiApple,
+  PostgreSQL: SiPostgresql,
+  Prisma: SiPrisma,
+  IndexedDB: Database,
 };
 
 const brandColorMap: Record<string, string> = {
@@ -127,6 +131,9 @@ const brandColorMap: Record<string, string> = {
   AppKit: "#000000",
   Xcode: "#147EFB",
   macOS: "#000000",
+  PostgreSQL: "#4169E1",
+  Prisma: "#2D3748",
+  IndexedDB: "#F59E0B",
 };
 
 function FigmaBrandIcon(props: SVGProps<SVGSVGElement>) {

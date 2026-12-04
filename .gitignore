@@ -32,3 +32,7 @@ next-env.d.ts
 
 # generated working files
 /tmp/
+
+# generated image variants (scripts/image-variants.mjs)
+/public/_img/
+/src/lib/image-variants.generated.json

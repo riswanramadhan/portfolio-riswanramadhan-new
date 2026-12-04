@@ -135,7 +135,7 @@ export const profile = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Work", count: "20", href: "/work" },
+  { label: "Work", count: "24", href: "/work" },
   { label: "Service", count: "4", href: "/service" },
   { label: "Experience", count: "4", href: "/experience" },
   { label: "Contact", href: "/contact" },
@@ -180,9 +180,9 @@ export const contactLinks: SocialLink[] = [
 ];
 
 export const workFilters: WorkFilter[] = [
-  { label: "All", count: "20" },
-  { label: "Real Project", count: "13" },
-  { label: "Exploration", count: "7" },
+  { label: "All", count: "24" },
+  { label: "Real Project", count: "21" },
+  { label: "Exploration", count: "3" },
 ];
 
 export const projects: PortfolioProject[] = [
@@ -318,6 +318,162 @@ export const projects: PortfolioProject[] = [
       "The portal is deployed for the board, with access rules enforced in the database for each role. It works in Indonesian, English, and Japanese on phones, tablets, and laptops, and I continue to maintain it alongside the public website.",
   },
   {
+    slug: "sukmajahe-consignment",
+    title: "Sukmajahe Consignment System",
+    subtitle: "Outlet & Consignment Management for a Sarabba Drink Brand",
+    type: "Real Project",
+    categories: ["Internal System", "Consignment", "Mobile-First"],
+    description:
+      "A mobile-first web app for Sukmajahe Sarabba Makassar that shows which products sit in which outlet, how long they have been there, what has sold, and which credit payments are still open.",
+    service: "Web App Development, System Design, Database Design",
+    timeline: "Aug 2026",
+    role: "Fullstack Developer at DekatLokal",
+    year: "2026",
+    url: "https://konsinyasi-sukmajahe.vercel.app",
+    status: "Live",
+    tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    previewImage: "/images/projects/sukmajahe-work.webp",
+    imageAlt: "Sukmajahe consignment and outlet management system preview",
+    overview:
+      "Sukmajahe Sarabba Makassar sells sarabba, the traditional ginger drink of Makassar, by placing stock on consignment in shops, cafés, and other outlets. Through DekatLokal I built the internal app the owner uses to run that consignment business from a phone.",
+    challenge:
+      "Consignments were tracked by hand in Excel. The owner had to remember which products were left at which outlet, how many units remained, how long they had been on the shelf, and whether a credit sale had been paid, and those answers were spread across files and paper receipts.",
+    solution:
+      "I designed the app around one rule from the brief: as little input as possible, as much information as possible. Recording a consignment takes five steps (outlet, products, quantities, cash or credit, save), and each one gets a number such as SKJ-202611-0042. Outlet and consignment pages show sold, returned, and remaining stock with age badges, and credit can be paid in parts until it is settled. The app also creates a flyer for each outlet that can be shared on WhatsApp, exports CSV and Excel reports, and keeps an audit log for every user. The business rules live in the database as 15 SQL functions and 15 row-level security policies, checked by 22 pgTAP tests alongside Vitest and Playwright suites.",
+    result:
+      "The app is live and replaces the spreadsheet with one view of every outlet, its stock age, and its open payments. The screens shown here come from a local demo build with sample outlets and transactions, not the client's real data.",
+  },
+  {
+    slug: "eyfa-natural-oil-pos",
+    title: "EYFA Natural Oil POS",
+    subtitle: "POS, Inventory & HPP System for a Candlenut Hair Oil Brand",
+    type: "Real Project",
+    categories: ["POS System", "Inventory", "Internal System"],
+    description:
+      "A mobile-first cashier and inventory system for EYFA Natural Oil in Makassar, with barcode scanning, thermal receipts, an audited stock ledger, cost of goods (HPP) tracking, and daily profit reports.",
+    service: "Web App Development, POS Workflow, Database Design",
+    timeline: "Aug 2026",
+    role: "Fullstack Developer at DekatLokal",
+    year: "2026",
+    url: "https://sistem-kasireyfanaturaloil.vercel.app",
+    status: "Live",
+    tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    previewImage: "/images/projects/eyfapos-work.webp",
+    imageAlt: "EYFA Natural Oil POS and inventory system preview",
+    overview:
+      "EYFA Natural Oil makes candlenut oil (minyak kemiri) hair care in Makassar, sold in Murni, Bakar, and Hitam variants. Through DekatLokal I built the system its team uses to sell, manage stock, and see profit every day.",
+    challenge:
+      "Sales were written by hand, stock updates were easy to forget, and the cost of goods for each product was not visible, so the owner could not see revenue or profit without adding everything up manually. Much of the daily input was also repetitive.",
+    solution:
+      "I built a mobile-first POS where staff tap product cards or scan a barcode or QR code, take cash, transfer, or QRIS, and print a 58 mm or 80 mm thermal receipt with the change. Each checkout runs as one database transaction that locks stock, blocks double submission, and saves the price and HPP at the moment of sale. Stock-in, stock-out with a required reason, and every sale are written to an audit ledger that shows the quantity before and after, who made the change, and when. Reports cover revenue, HPP, gross profit, and margin for any date range, with an automatic summary and CSV and PDF export. Owner, admin, and cashier roles are enforced in the database.",
+    result:
+      "The system is live, and its dashboard shows today's revenue, gross profit, low stock, and best sellers in real time. Past reports keep their original HPP even after prices change, and the logic is covered by 12 Vitest cases and 47 pgTAP assertions. The screens shown here come from a local demo build with sample sales, not EYFA's real records.",
+  },
+  {
+    slug: "khalifah-clothing-pos",
+    title: "Khalifah Clothing POS",
+    subtitle: "Retail & Wholesale POS with Variant Stock for a Menswear Store",
+    type: "Real Project",
+    categories: ["POS System", "Inventory", "Retail & Wholesale"],
+    description:
+      "A cashier and inventory system for Khalifah Clothing that handles retail and wholesale prices, stock for every size and colour, barcode checkout, receipts, customers, expenses, and profit reports in one place.",
+    service: "Web App Development, POS Workflow, Database Design",
+    timeline: "Aug 2026",
+    role: "Fullstack Developer",
+    year: "2026",
+    url: "https://sistem-kasir-khalifah.vercel.app",
+    status: "Live",
+    tools: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS"],
+    previewImage: "/images/projects/khalifahpos-work.webp",
+    imageAlt: "Khalifah Clothing POS and inventory system preview",
+    overview:
+      "Khalifah Clothing is a Muslim menswear store in Bone, South Sulawesi, selling koko shirts, jubah, sirwal trousers, jeans, hoodies, and jackets to both retail and wholesale customers. Alongside its catalog website, I built the POS its cashiers use behind the counter.",
+    challenge:
+      "Clothing is harder to sell than a simple catalog: one product comes in many sizes and colours, each with its own stock, and wholesale buyers pay a different price from retail customers. Without a system, stock counts drifted away from the shelves, prices were applied inconsistently, totals took time to work out, and profit and expenses lived in separate spreadsheets.",
+    solution:
+      "I built the POS around variants. Every size and colour has its own SKU, barcode, rack location, and minimum stock, and the cashier adds items by scanning, searching, or using keyboard shortcuts. The wholesale price applies automatically once a line reaches the variant's wholesale quantity, and payment can be cash with change, transfer, or QRIS, ending in a 58 or 80 mm receipt or a PDF. Each sale line records the cost and profit at that moment and the stock before and after, and voiding a sale returns the stock. Stock-in, stock-out, and adjustments are kept as documents, while customers, suppliers, and expenses feed the profit reports, which export to Excel and PDF. Admins and cashiers sign in with their own accounts, and their actions are kept in an audit trail.",
+    result:
+      "The system is live with a PostgreSQL database, and Vitest suites cover its pricing, money, stock, permission, and session rules. The screens shown here come from a local demo build with sample products, sales, and customers, not the store's real records.",
+  },
+  {
+    slug: "markisa-bintang-jaya",
+    title: "Markisa Bintang Jaya",
+    subtitle: "Sales, Stock & Cash Book System for a Passion Fruit Syrup Business",
+    type: "Real Project",
+    categories: ["Internal System", "Bookkeeping", "Mobile-First"],
+    description:
+      "An internal web app for Markisa Bintang Jaya, a passion fruit syrup business, that records sales, expenses, stock, and consignments from a phone and turns them into profit and stock reports.",
+    service: "Web App Development, Database Design, Reporting",
+    timeline: "Aug 2026",
+    role: "Fullstack Developer, with Andi Roihan",
+    year: "2026",
+    url: "https://bintang-jaya-catat.vercel.app",
+    status: "Live",
+    tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    previewImage: "/images/projects/markisa-work.webp",
+    imageAlt: "Markisa Bintang Jaya sales and stock bookkeeping system preview",
+    overview:
+      "Markisa Bintang Jaya produces and sells passion fruit (markisa) syrup in several bottle sizes. I built its bookkeeping system together with Andi Roihan through DekatLokal, so the owner can record the business from a phone and know exactly where the money and stock stand.",
+    challenge:
+      "Sales, income, expenses, and stock were recorded in books and loose notes. Some transactions were written down and others were missed, so there was no single place that could answer how much the business earned this month, what it spent, or how many bottles were left.",
+    solution:
+      "The system is built for fast input: recording a sale takes less than 30 seconds on a phone and calculates cost of goods and profit automatically. Stock is kept as a ledger with a stock card per product and a guard against negative stock, consignments track the reseller's commission, and credit sales stay open until they are paid. My part included the consignment receivables with due dates, the sales trend chart, the Excel and PDF business reports, and safe permanent deletion for products. The rules run in the database through 11 migrations and 21 SQL functions.",
+    result:
+      "The app is live and gives the owner a dashboard of today's sales, profit, cash, and stock, with monthly reports that export to Excel, CSV, and PDF. The screens shown here come from a local demo build with sample transactions, not the business's real figures.",
+  },
+  {
+    slug: "this-invoice",
+    title: "This Invoice",
+    subtitle: "Offline-First Invoice App for Freelancers and Small Businesses",
+    type: "Real Project",
+    categories: ["Web App", "PWA", "Invoicing"],
+    description:
+      "An invoice app that needs no account: create quotes and invoices, preview the real PDF in five templates, record partial payments, and set reminders, with everything stored on the device and available offline.",
+    service: "Product Design, Web App Development, PWA",
+    timeline: "Sep 2026",
+    role: "Product Builder at DekatLokal",
+    year: "2026",
+    url: "https://web-invoice-three.vercel.app",
+    status: "Live",
+    tools: ["Next.js", "TypeScript", "IndexedDB", "PWA", "Tailwind CSS"],
+    previewImage: "/images/projects/thisinvoice-work.webp",
+    imageAlt: "This Invoice offline-first invoice app preview",
+    overview:
+      "This Invoice (tagline: \"Invoice rapi. Usaha jalan.\") is an invoicing app for freelancers and small businesses in Indonesia. All data stays in the browser, so it opens instantly, keeps working offline, and asks for no sign-up.",
+    challenge:
+      "Many small businesses still write invoices in Word or Excel. Numbers get repeated or skipped, totals are recalculated by hand, and it is hard to see which invoices are paid, partly paid, or overdue. Most invoicing tools also ask for an account and a subscription before the first invoice.",
+    solution:
+      "I built a Next.js PWA that stores everything in IndexedDB. Drafts save automatically, invoice numbers are assigned in one transaction so they never repeat, and amounts are calculated with decimal arithmetic instead of floating point. Users pick one of 5 templates and 6 accent colours and see the exact PDF before downloading it. The app supports 8 currencies, a payment ledger for partial payments, quote-to-invoice conversion, recurring invoices, local reminders with calendar export, CSV and JSON backup, and both Indonesian and English.",
+    result:
+      "The app is live, can be installed on a phone, and keeps working without a connection. About 4,200 lines of TypeScript are covered by 17 Vitest and 4 Playwright tests, and invoice data never leaves the user's device. The screens use sample businesses and customers.",
+  },
+  {
+    slug: "sa3-homecare",
+    title: "SA3 Home Care",
+    subtitle: "Home Care Website with Patient Needs Assessment & Admin Portal",
+    type: "Real Project",
+    categories: ["Website", "Healthcare", "Admin Portal"],
+    description:
+      "A website for SA3 Home Care in Bandung where families explore home nursing services, fill in a structured needs assessment for the patient, and continue to WhatsApp, while the team reviews and follows up each assessment in an admin portal.",
+    service: "Web Development, UX Flow, Admin Dashboard",
+    timeline: "Sep 2026",
+    role: "Web Developer at DekatLokal",
+    year: "2026",
+    url: "https://homecare-three-tau.vercel.app",
+    status: "Client Prototype",
+    tools: ["HTML", "CSS", "JavaScript", "IndexedDB"],
+    previewImage: "/images/projects/sa3homecare-work.webp",
+    imageAlt: "SA3 Home Care website and admin portal preview",
+    overview:
+      "SA3 Home Care has provided home nursing and caregiving in Bandung since 2016, from elderly care to recovery support after a hospital stay. Through DekatLokal I built its new website together with an admin portal for the service team.",
+    challenge:
+      "The old contact form only asked for a name and a message, so the admin had to ask every family the same questions again on WhatsApp: the patient's condition, mobility, care needs, schedule, and address. Requests were hard to prioritise, and follow-ups were easy to lose.",
+    solution:
+      "I designed a guided needs assessment that collects the patient's condition, care needs, and preferred service in short steps, with consent before anything is saved. Each submission opens WhatsApp with a ready-made summary, so the family never types it twice. In the admin portal the team sees new and pending assessments on a dashboard, filters the list, adds follow-up notes, and updates the status of every request, with an activity log behind each change. The public site presents 13 services, the team's story, articles, and contact details.",
+    result:
+      "The current version is a working client prototype deployed on Vercel. It stores data in the browser with IndexedDB, so the client could test the full flow before a server backend is added. The admin screens shown here use fictional patient records.",
+  },
+  {
     slug: "kira-kira-michi-loyalty-card",
     title: "Kira Kira Michi Loyalty Card",
     subtitle: "Digital Stamp Card & Reward System for a Merchandise Brand",
@@ -342,6 +498,32 @@ export const projects: PortfolioProject[] = [
       "Customers register with an email OTP and receive seven loyalty cards with six stamps each. They request stamps per card, and a stamp only lands after an admin approves it, with realtime updates on both sides. Admins get a request inbox, customer directory, program editor, QR join code, and audit ledger. Stamp history is immutable, approvals run in one locked database transaction, and row-level security protects every business table.",
     result:
       "The app is live and gives Kira Kira Michi a loyalty flow that customers can follow from their phone and staff can verify request by request. The screens shown here come from a local demo build with sample customers, not real member data.",
+  },
+  {
+    slug: "khalifah-clothing-store",
+    title: "Khalifah Clothing",
+    subtitle: "WhatsApp-First Catalog Website for a Menswear Store in Bone",
+    type: "Real Project",
+    categories: ["Catalog Website", "Retail", "Local SEO"],
+    description:
+      "A company profile and catalog website for Khalifah Clothing, a menswear store in Bone, South Sulawesi, where retail and wholesale buyers browse 12 categories and send a ready-made WhatsApp message about the exact product they want.",
+    service: "Web Development, Information Architecture, Local SEO",
+    timeline: "Aug 2026",
+    role: "Web Developer",
+    year: "2026",
+    url: "https://web-khalifastore.vercel.app",
+    status: "Live Prototype",
+    tools: ["HTML", "CSS", "JavaScript", "SEO"],
+    previewImage: "/images/projects/khalifahstore-work.webp",
+    imageAlt: "Khalifah Clothing catalog website preview",
+    overview:
+      "Khalifah Clothing is a menswear store on Jl. M.T. Haryono in Bone, South Sulawesi, selling everything from batik shirts, koko, and jubah to jeans, chinos, hoodies, and jackets for retail and wholesale customers. I built its first official website as the link between Instagram, Google Maps, WhatsApp, and the store itself.",
+    challenge:
+      "Customers found the store on Instagram and then asked the same questions in chat: which models are available, which sizes and colours, the wholesale price, and where the store is. Without a website the store had no single place to show its range, and it did not appear in local search.",
+    solution:
+      "I built a fast static site with 37 pages: home, shop by style, a full catalog, 12 category pages, product pages, wholesale, lookbook, and contact with a map. Every product, category, and wholesale button opens WhatsApp with a message that already names the item, so the staff know exactly what the customer means. Each page has its own metadata and structured data, plus a sitemap for local SEO. There is no checkout or database, so the store has nothing to maintain.",
+    result:
+      "The site is live as a ready-to-launch version. The editorial and product visuals in this version are AI-generated concept images made for the prototype and will be replaced with the store's own photos, while the store details, contact, and location are real. The same store also uses the Khalifah Clothing POS shown in this portfolio.",
   },
   {
     slug: "bhekti-art",
@@ -444,6 +626,32 @@ export const projects: PortfolioProject[] = [
       "I built a web-based POS system with cashier order input, QRIS/cash payment options, realtime kitchen order status, sales summary, menu performance, filters, and local-first synchronization when the internet connection is unstable.",
     result:
       "The system helps orders move from cashier to kitchen more clearly, keeps sales data organized, and can continue working offline before syncing back to the database when the connection returns.",
+  },
+  {
+    slug: "bonroll",
+    title: "Bonroll",
+    subtitle: "Landing Page for a Premium Chicken Floss Roll Bread Brand",
+    type: "Real Project",
+    categories: ["Landing Page", "UMKM", "Food & Beverage"],
+    description:
+      "A one-page website for Bonroll, a halal roti abon roll made with house-recipe chicken floss, showing its variants, ordering steps, pickup points, sales channels, and reseller program in one link.",
+    service: "Web Development, Landing Page, SEO",
+    timeline: "Mar 2026",
+    role: "Web Developer",
+    year: "2026",
+    url: "https://web-bonroll.vercel.app",
+    status: "Live",
+    tools: ["HTML", "CSS", "JavaScript", "SEO"],
+    previewImage: "/images/projects/bonroll-work.webp",
+    imageAlt: "Bonroll roti abon roll landing page preview",
+    overview:
+      "Bonroll is a halal-certified roti abon roll from Tangerang, baked fresh every day in two flavours and two pack sizes. It is sold directly in Karawaci and East Jakarta, in Family Mart stores across Jabodetabek, and through GrabFood, GoFood, and Shopee. I built its website as the one link that explains the product and every way to buy it.",
+    challenge:
+      "Bonroll sells through many channels at once, so customers kept asking where to buy, how far ahead to order, and which variant to choose. The brand also wanted to recruit resellers and consignment partners without repeating the same explanation in every chat.",
+    solution:
+      "I built a lightweight single page that follows the buying journey: a hero with the halal and no-preservatives promise, the two variants and pack sizes, what makes Bonroll different, storage and serving tips, a simple ordering guide with the one-day lead time, pickup locations, sales channels, customer reviews, and a partnership section for resellers and distributors. Every call to action goes straight to WhatsApp or Shopee.",
+    result:
+      "The website is live and gives Bonroll one link for its Instagram bio, delivery apps, and reseller conversations, with a mobile layout built for customers who arrive from their phones.",
   },
   {
     slug: "bakpia-malino",
@@ -549,106 +757,29 @@ export const projects: PortfolioProject[] = [
       "Poni is at version 0.5.6 and runs on my MacBook every day, starting at login. The codebase is about 15,800 lines of Swift across 21 feature modules, with 118 automated tests. It has no analytics and no accounts, and the two features that use the network, Weather and Ask, stay off until turned on. The images here are mockups drawn from the app's design spec, since Poni is a personal build without a public download.",
   },
   {
-    slug: "ai-powered-career-analysis",
-    title: "AI-Powered Career Analysis",
-    subtitle: "Bridge Your Career Gap",
-    type: "Exploration",
-    categories: ["AI Product", "Career Tech", "Prototype"],
-    description:
-      "An AI-powered tool that analyzes the gap between a resume and a target job description, then creates a personalized learning roadmap.",
-    service: "AI Web App, Product Exploration, Frontend Development",
-    timeline: "3 Days",
-    role: "Solo Builder",
-    year: "2026",
-    status: "Prototype",
-    tools: ["Next.js", "React", "Google Gemini"],
-    previewImage: "/images/projects/aicareer-work.webp",
-    imageAlt: "AI-powered career analysis product preview",
-    overview:
-      "AI-Powered Career Analysis was created to help students and job seekers understand what is missing between their current resume and the requirements of a target job.",
-    challenge:
-      "Many students do not know why their CV does not match a job description or what skills they should improve first.",
-    solution:
-      "I built an AI workflow where users upload or paste their resume and target job description. The system analyzes skill gaps, recommends a learning path, suggests portfolio projects, and supports interview preparation based on missing skills.",
-    result:
-      "The prototype was completed in 3 days from concept to development, showing how AI can turn career uncertainty into a clearer, actionable improvement roadmap.",
-  },
-  {
-    slug: "si-abah-khutbahkit",
-    title: "SI ABAH / KhutbahKit",
-    subtitle: "AI Khutbah Generator for Contextual Islamic Speech Drafting",
-    type: "Exploration",
-    categories: ["AI Product", "Religious Tech", "Generator"],
-    description:
-      "An AI-powered khutbah and speech drafting tool that generates outline, script, dalil, summary, and delivery tips based on selected context and language.",
-    service: "AI Web App, Frontend Development, Product Exploration",
-    timeline: "3 Days",
-    role: "Solo Builder",
-    year: "2026",
-    url: "https://si-abah.dekatlokal.com/",
-    status: "Live Prototype",
-    tools: ["Next.js", "React", "Google Gemini"],
-    previewImage: "/images/projects/khutbah-work.webp",
-    imageAlt: "SI ABAH and KhutbahKit AI khutbah generator preview",
-    overview:
-      "SI ABAH helps users create khutbah or Islamic speech drafts by selecting event type, speaker name, title, duration, tone, audience, language, and religious references.",
-    challenge:
-      "Creating a khutbah often takes time because the speaker needs to structure the topic, find suitable dalil, adjust tone, and prepare a delivery-ready script.",
-    solution:
-      "I built an AI generator using Google Gemini Flash that can produce outlines, scripts, dalil, summaries, and delivery tips in Bahasa Indonesia, Bugis, or Javanese, with print-ready output.",
-    result:
-      "The product was completed in 3 days as a live prototype and demonstrates how AI can assist contextual religious content drafting while still allowing human polishing.",
-  },
-  {
-    slug: "bbi-cash-tracker",
-    title: "BBI Cash Tracker",
-    subtitle: "Local-First Sales and Profit Tracking Tool",
-    type: "Exploration",
-    categories: ["Finance Tracker", "Local App", "Utility"],
-    description:
-      "A simple local-first web tracker for recording sold packages, capital, profit, monthly growth, and exporting data without requiring a database.",
-    service: "Frontend Development, Local Data Tool, Utility App",
-    timeline: "1 Day",
-    role: "Solo Builder",
-    year: "2026",
-    url: "https://tracker.dekatlokal.com/",
-    status: "Live",
-    tools: ["Next.js", "React", "Local Storage"],
-    previewImage: "/images/projects/cashtacker-work.webp",
-    imageAlt: "BBI Cash Tracker local-first sales tracking preview",
-    overview:
-      "BBI Cash Tracker is a lightweight sales tracker for recording packages sold, capital, profit, monthly revenue, and sales growth.",
-    challenge:
-      "Small sellers often need a fast and simple way to track profit and monthly growth without setting up a complex database or accounting system.",
-    solution:
-      "I built a local-first web app that stores data locally, calculates profit and growth, supports filtering, and allows JSON export for backup or transfer.",
-    result:
-      "The tool was completed in 1 day and provides a practical way to track sales and profit directly from the browser.",
-  },
-  {
-    slug: "web-redesign-collection",
-    title: "Web Redesign Collection",
-    subtitle: "Adidas, Wise, and Danantara Indonesia Redesign Studies",
+    slug: "danantara-indonesia-redesign",
+    title: "Danantara Indonesia Redesign",
+    subtitle: "Concept Website Redesign for Indonesia's Sovereign Wealth Fund",
     type: "UI/UX Design",
-    categories: ["UI Redesign", "Figma", "Internship Project"],
+    categories: ["Website Redesign", "UI/UX Design", "Concept"],
     description:
-      "A collection of UI redesign studies created during HesaLab internship to practice layout, visual hierarchy, brand interpretation, and modern web interface design.",
-    service: "UI/UX Design, Web Redesign",
-    timeline: "2 Months",
+      "A self-initiated concept redesign of the Danantara Indonesia website that explains the new sovereign wealth fund clearly, from its mission and scale to its leadership, partners, and contact.",
+    service: "UI/UX Design, Website Redesign, Visual Design",
+    timeline: "Self-Initiated Study",
     role: "UI/UX Designer",
     year: "2025",
-    status: "Design Study",
-    tools: ["Figma"],
-    previewImage: "/images/projects/webredesign-work.webp",
-    imageAlt: "Web redesign collection preview",
+    status: "Concept Design",
+    tools: ["Figma", "UI Design", "Web Redesign"],
+    previewImage: "/images/projects/danantara-work.webp",
+    imageAlt: "Danantara Indonesia concept website redesign preview",
     overview:
-      "This project combines three website redesign studies: Adidas, Wise, and Danantara Indonesia. The work focused on improving interface clarity, visual hierarchy, spacing, and modern layout execution.",
+      "Danantara Indonesia (Daya Anagata Nusantara) is the sovereign wealth fund formed in 2025 to manage state investment and state-owned enterprise assets. As a self-initiated UI/UX study I redesigned its website for the public, investors, and partners. It is a concept and not an official Danantara project.",
     challenge:
-      "Each brand has a different personality, so the redesign needed to keep the brand feeling while improving the layout and visual experience.",
+      "A newly formed national institution draws visitors with very different questions: what Danantara is, why it exists, how large its portfolio is, who leads it, and which partners it works with. The website had to answer them quickly while feeling as credible as a national institution should.",
     solution:
-      "I used Figma to explore hero layouts, navigation structure, typography, visual hierarchy, card systems, and responsive web composition.",
+      "I designed a homepage that opens with the line \"Untuk Kemakmuran Indonesia\", a short mission statement, and a highlight figure, followed by strategic partners, an about section with a presidential quote, total investment assets, vision and mission cards, leadership profiles, and a structured footer. The visual language uses the brand's red and white, bold headlines, and generous white space, with a language switch and search in the navigation.",
     result:
-      "The project strengthened my foundation in web UI design, layout consistency, and high-fidelity interface exploration.",
+      "The redesign is a complete set of desktop sections designed in Figma and presented as a case study. It shows how I turn the public information of a large institution into a clear and trustworthy website.",
   },
   {
     slug: "emr-hospital-uiux",
@@ -674,31 +805,6 @@ export const projects: PortfolioProject[] = [
       "I designed a structured admin interface with clear modules, dashboard layout, master data, patient examination flow, medical records, pharmacy process, billing screens, and reporting pages.",
     result:
       "The prototype demonstrates my ability to design complex admin systems with interconnected workflows, not only simple landing pages.",
-  },
-  {
-    slug: "arung-culture",
-    title: "Arung Culture",
-    subtitle: "Cultural Event and Traditional Costume Rental Platform",
-    type: "UI/UX Design",
-    categories: ["Cultural Platform", "Event", "Rental"],
-    description:
-      "A UI/UX design project for a South Sulawesi cultural platform that helps users discover cultural events and rent traditional clothing through one digital experience.",
-    service: "UI/UX Design, Product Design, Prototype",
-    timeline: "2 Months",
-    role: "UI/UX Designer",
-    year: "2025",
-    status: "Prototype",
-    tools: ["Figma"],
-    previewImage: "/images/projects/arungculture-work.webp",
-    imageAlt: "Arung Culture cultural event and costume rental platform preview",
-    overview:
-      "Arung Culture is a UI/UX design concept for a cultural platform that combines event discovery and traditional clothing rental in South Sulawesi.",
-    challenge:
-      "Cultural event information and traditional costume rental are often scattered, making it harder for users to discover, plan, and participate in cultural experiences.",
-    solution:
-      "I designed a platform experience that allows users to browse cultural events, view event details, explore traditional clothing, and rent costumes through a clear digital flow.",
-    result:
-      "The project shows my product design ability in building culturally relevant digital experiences with marketplace-like and event-oriented user flows.",
   },
 ];
 
@@ -843,6 +949,25 @@ export const experiences: Experience[] = [
     imageAlt: "Al Muttaqin Cultural Center website and Jamaah App",
   },
   {
+    id: "perdana-mega-trans",
+    company: "PT Perdana Mega Trans",
+    role: "Web Developer",
+    period: "Oct 2026 - Now",
+    location: "Makassar, Indonesia",
+    type: "Project-Based · VIDALIDAY",
+    summary:
+      "Built and maintain the website for VIDALIDAY, the apartment rental brand of PT Perdana Mega Trans, which offers daily, weekly, and monthly stays in 92 units at Vida View and Delft CPI in Makassar.",
+    highlights: [
+      "Built a catalog for 92 units across two apartment complexes, with filters for apartment, room type, and nightly budget.",
+      "Created a page for every unit with photos, a video tour, house rules, a map, building facilities, and similar units, plus a price estimate that sends the booking to the admin on WhatsApp.",
+      "Set up SEO for every apartment, room type, and unit page, with structured data and a sitemap of more than 100 pages.",
+      "Stored units and prices in Supabase behind a private admin panel, so the team can update listings without touching code.",
+    ],
+    tools: ["Next.js", "React", "Supabase", "Tailwind CSS", "SEO"],
+    image: "/images/experience/perdana-mega-trans.webp",
+    imageAlt: "VIDALIDAY apartment rental website on desktop and mobile",
+  },
+  {
     id: "rumah-bumn-makassar",
     company: "Rumah BUMN Makassar",
     role: "Website Developer, Digital Marketing & Graphic Designer Intern",
@@ -860,25 +985,6 @@ export const experiences: Experience[] = [
     tools: ["Next.js", "React", "Vercel", "SEO", "Digital Marketing", "Graphic Design"],
     image: "/images/experience/rumah-bumn-makassar.webp",
     imageAlt: "MSME websites built during the Rumah BUMN Makassar internship",
-  },
-  {
-    id: "hesalab",
-    company: "HesaLab",
-    role: "UI Designer Intern",
-    period: "Feb 2025 - Apr 2025",
-    location: "Makassar, Indonesia",
-    type: "Internship · Hybrid",
-    summary:
-      "Redesigned international websites such as Adidas, Wise, and Danantara Indonesia to practice modern, responsive, component-based UI design in Figma.",
-    highlights: [
-      "Redesigned well-known websites in Figma while keeping each brand's identity.",
-      "Used components, variants, and Auto Layout to keep designs consistent and flexible.",
-      "Created fully responsive layouts for desktop, tablet, and mobile.",
-      "Organized layers, grids, and design systems for a clean developer handoff.",
-    ],
-    tools: ["Figma", "UI Design", "UX Design", "Web Redesign", "Prototype"],
-    image: "/images/experience/hesalab.webp",
-    imageAlt: "Web redesign studies for Adidas, Wise, and Danantara Indonesia",
   },
 ];
 
